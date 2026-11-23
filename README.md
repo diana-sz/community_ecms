@@ -2,24 +2,26 @@
 
 Computes elementary conversion modes (ECMs) for each species at a fixed growth rate, then combines them into elementary community modes that describe feasible community compositions.
 
-**Step 1: Build ecmtool inputs** (`make_ecmtool_inputs.ipynb`)
-* For each species (Geobacter, Rhodoferax) and each exchange pattern, restrict exchanges to the pattern's allowed uptakes/secretions and calculate the max growth rate.
-* For a set of growth-rate fractions (0.3–0.99 of the slower-growing species' max), fix growth rate and carbon uptake, and convert the model to a bound-free form.
-* Export one SBML file per species/pattern/growth-rate combination - these are the direct ecmtool inputs.
+Shared settings (organisms, exchange pattern and uptake bounds, cross-fed metabolites, medium, growth-rate fractions) are defined once in `code/config.py`; helper functions are in `code/helper.py`.
 
-**Step 2: Compute ECMs** (`run_models_ecmtool.sh`)
-Runs ecmtool on each SBML file to compute the full conversion cone.
-Note: this script has to be executed from the ecmtool folder that contains main.py and the path has to be updated so that it finds the models.
+**Step 1: Calculate composition ranges with PyCoMo** (`1_pycomo_composition.ipynb`)
+* Builds the community model with the exchange pattern, calculates the max. community growth rate and the composition ranges with FVA.
+* Run this first: the max. community growth rate is used in Step 2.
 
-**Step 3: Filter ECMs and compute community modes** (`analyze_ecms.ipynb`)
-* Filter ECMs down to the ones matching the pattern's cross-feeding scenario.
-* Combine both species' filtered ECMs into one matrix and run efmtool on it. The resulting EFMs are the elementary community modes - combinations of Geobacter and Rhodoferax ECMs - from which community composition (relative contribution of each species) is calculated.
+**Step 2: Build ecmtool inputs** (`2_make_ecmtool_inputs.ipynb`)
+* For each species, restrict exchanges to the pattern and calculate the max. growth rate.
+* Growth rates: fractions (`GROWTH_FRACTIONS`) of the slower species' max. growth rate, plus the PyCoMo max. community growth rate.
+* Fix growth rate and carbon uptake bounds by converting each model to a bound-free form, and export one SBML file per species/growth rate.
+* Writes `3_run_ecmtool.sh` and `run_metadata.pkl` (growth rates).
 
-**Step 4: Calculate composition ranges with PyCoMo** (`get_pycomo_composition.ipynb`)
-*  uses PyCoMo package to calculate the composition ranges with FVA.
+**Step 3: Compute ECMs** (`3_run_ecmtool.sh`)
+Runs ecmtool on each SBML file to compute the full conversion cone. Has to be executed from the ecmtool folder that contains main.py. Models with existing output are skipped.
 
-**Step 5: Plot composition ranges calculated with elementary modes / PyCoMo** (`analyze_composition.ipynb`)
-Compares the composition ranges from Step 3 against independently computed PyCoMo composition ranges, and checks per-species biomass/product yields.
+**Step 4: Filter ECMs and compute community modes** (`4_community_modes.ipynb`)
+* Filter ECMs down to the ones matching the exchange pattern.
+* Combine both species' filtered ECMs into one matrix and run efmtool on it. The resulting EFMs are the elementary community modes, from which the community composition is calculated.
+
+**Step 5: Plot composition ranges calculated with elementary modes / PyCoMo** (`5_plot_compositions.ipynb`)
 
 **Toy example** (`toy_example.ipynb`)
 Shows the calculation on a small toy example where each species has just one or two ECMs.

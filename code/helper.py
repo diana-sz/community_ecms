@@ -1,3 +1,4 @@
+import cobra
 from cobra import Metabolite
 
 def flip_reverse_reactions(model, lb_threshold=-999.0, ub_threshold=0.0, verbose=False):
@@ -70,3 +71,21 @@ def add_product_to_reaction(model,
     )
     reaction = model.reactions.get_by_id(reaction_id)
     reaction.add_metabolites({metabolite: stoichiometry})
+
+
+def load_model(organism):
+    """Load the organism's .mat model and remove blocked and demand reactions."""
+    model = cobra.io.load_matlab_model(f"../models/{organism}.mat")
+
+    blocked = [rxn for rxn in model.reactions
+               if abs(rxn.lower_bound) < 1e-15 and abs(rxn.upper_bound) < 1e-15]
+    for rxn in blocked:
+        print(f"{rxn.id} removed")
+    model.remove_reactions(blocked)
+    cobra.manipulation.delete.prune_unused_metabolites(model)
+
+    if organism == "Geobacter":
+        model.reactions.ATPM.bounds = (0., 1000.)
+        model.remove_reactions([rxn.id for rxn in model.reactions if rxn.id.startswith("DM_")])
+
+    return model
