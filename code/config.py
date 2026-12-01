@@ -9,8 +9,11 @@ ORGANISMS = ["Rhodoferax", "Geobacter"]
 BIOMASS_RXNS = {"Geobacter": "agg_GS13m", "Rhodoferax": "BIO_Rfer3"}
 
 # carbon sources each organism may take up, with the max. uptake rate (mmol/gDW/h)
-UPTAKE_BOUNDS = {"Rhodoferax": {"fum": 5, "succ": 10},
-                 "Geobacter": {"fum": 10, "ac": 10}}
+UPTAKE_BOUNDS = {"Rhodoferax": {"fum": 5, "succ": 25},
+                 "Geobacter": {"fum": 25, "ac": 30}}
+
+# https://pmc.ncbi.nlm.nih.gov/articles/PMC2755013/?utm_source=chatgpt.com#sec5
+# https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.0040036
 
 # cross-fed metabolites, by the organism that secretes them
 SECRETIONS = {"Geobacter": ["succ"], "Rhodoferax": ["ac"]}
@@ -18,17 +21,25 @@ CROSSFED = [met for mets in SECRETIONS.values() for met in mets]
 
 # carbon source supplied in the community medium and its max. uptake rate
 MEDIUM_C_SOURCE = "fum"
-MEDIUM_C_UPTAKE = 10
+MEDIUM_C_UPTAKE = 25
 
 # medium components that can be taken up (in addition to the carbon sources)
 MEDIUM = ["so4", "pi", "mg2", "k", "ca2", "fe3", "nh4", "o2"]
 # exchanged freely in both directions
 FREE_EXCHANGES = ["h2o", "h2", "h"]
 
-# fractions of the max. single-species growth rate at which ECMs are calculated;
-# the PyCoMo max. community growth rate is always added on top of these
-GROWTH_FRACTIONS = [1, 0.8, 0.6, 0.4, 0.2]
+# fractions of the PyCoMo max. community growth rate at which ECMs are calculated
+GROWTH_FRACTIONS = [1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3]
+# the full EFM results are saved for this many of the highest growth rates
+N_SAVED_GROWTH_RATES = 3
+# exchange space (Geobacter fraction, acetate and succinate uptake): the hull corners are saved
+# for all growth rates, plus all EFMs for the N_SAVED_GROWTH_RATES highest and a random sample below
+N_SAMPLED_EFMS = 60_000
+
+# folder of the ecmtool repository (https://github.com/SystemsBioinformatics/ecmtool), relative to code/;
+# 3_run_ecmtool.sh also expects ecmtool to be cloned next to this repository
+ECMTOOL_PATH = "../../ecmtool"
 
 PYCOMO_MAX_GROWTH = "../results/pycomo_max_growth.json"
 PYCOMO_RANGES = "../results/pycomo_composition.csv"
-RUN_METADATA = "../run_metadata.pkl"
+GROWTH_RATES = "../results/growth_rates.json"

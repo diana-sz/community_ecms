@@ -1,8 +1,11 @@
 /archive
 .ipynb_checkpoints
 */.ipynb_checkpoints/*
-results/*
-!results/filtered_ecms_*.csv
-!results/*_full_conversions.csv
 __pycache__/
-!results/pycomo_*.csv
+# results: only the ecmtool output and the small files needed for the figures are tracked
+# (the full EFM tables ecms2exs_* and efm_exchanges_* are too large, they are recreated by step 4)
+results/*
+!results/*_full_conversions.csv
+!results/pycomo_*
+!results/growth_rates.json
+!results/exchange_space_*
