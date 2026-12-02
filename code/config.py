@@ -19,6 +19,11 @@ UPTAKE_BOUNDS = {"Rhodoferax": {"fum": 5, "succ": 25},
 SECRETIONS = {"Geobacter": ["succ"], "Rhodoferax": ["ac"]}
 CROSSFED = [met for mets in SECRETIONS.values() for met in mets]
 
+# max. secretion rate of the cross-fed metabolites (mmol/gDW/h), only used in the variant without
+# fixed growth rate (2b_make_ecmtool_inputs_free_growth.ipynb); by default the max. uptake rate of the
+# species that takes it up
+SECRETION_BOUNDS = {"Geobacter": {"succ": 25}, "Rhodoferax": {"ac": 30}}
+
 # carbon source supplied in the community medium and its max. uptake rate
 MEDIUM_C_SOURCE = "fum"
 MEDIUM_C_UPTAKE = 25
@@ -29,7 +34,7 @@ MEDIUM = ["so4", "pi", "mg2", "k", "ca2", "fe3", "nh4", "o2"]
 FREE_EXCHANGES = ["h2o", "h2", "h"]
 
 # fractions of the PyCoMo max. community growth rate at which ECMs are calculated
-GROWTH_FRACTIONS = [1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3]
+GROWTH_FRACTIONS = [1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1]
 # the full EFM results are saved for this many of the highest growth rates
 N_SAVED_GROWTH_RATES = 3
 # exchange space (Geobacter fraction, acetate and succinate uptake): the hull corners are saved

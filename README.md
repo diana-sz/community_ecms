@@ -30,5 +30,10 @@ Runs ecmtool on each SBML file to compute the full conversion cone. Has to be ex
 **Step 5: Plot composition ranges calculated with elementary modes / PyCoMo** (`5_plot_compositions.ipynb`)
 Also plots the exchange space at all growth rates (Geobacter fraction vs. acetate and succinate uptake, vs. their secretion, and vs. what is left over in the medium) as rotatable 3D plots of the EFMs (colored by carbon yield) and their convex hull (plotly, next to the composition plot - click a growth rate there to show it, also saved as `figures/exchange_space.html`).
 
+**Variant without fixed growth rate** (`2b_make_ecmtool_inputs_free_growth.ipynb`, `3b_run_ecmtool_free_growth.sh`)
+* Like steps 2 and 3, but with one model per species in which the growth rate is not fixed: only the carbon-source uptake rates (`UPTAKE_BOUNDS`) and the secretion rates of the cross-fed metabolites (`SECRETION_BOUNDS`) have upper bounds.
+* The notebook writes `3b_run_ecmtool_free_growth.sh`, which saves the ECMs to `results/<organism>_free_growth_full_conversions.csv`.
+* `4b_community_modes_free_growth.ipynb`: like step 4, but the growth rate is fixed when the ECMs of both species are combined (one extra equality per species in the efmtool system), so ecmtool only has to run once. Instead of the secretion filter and edge filling, the ECMs are reduced to the corners in the quantities that matter for the community (growth rate, fumarate, acetate, succinate, carbon released), which is exact. Saves the same results with `free_growth` in the file names, plus a summary table of the ECMs (`results/ecm_summary_free_growth_<organism>.csv`) and the number of ECMs per species in each community mode.
+
 **Toy example** (`toy_example.ipynb`)
 Shows the calculation on a small toy example where each species has just one or two ECMs.

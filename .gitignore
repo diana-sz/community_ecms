@@ -9,3 +9,5 @@ results/*
 !results/pycomo_*
 !results/growth_rates.json
 !results/exchange_space_*
+# test run with all different ECMs (4b, REDUCTION = "different"): too large for git
+/results/*_free_growth_different_*
