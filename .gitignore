@@ -3,11 +3,8 @@
 */.ipynb_checkpoints/*
 __pycache__/
 # results: only the ecmtool output and the small files needed for the figures are tracked
-# (the full EFM tables ecms2exs_* and efm_exchanges_* are too large, they are recreated by step 4)
 results/*
-!results/*_full_conversions.csv
+!results/*_ecms.csv
 !results/pycomo_*
 !results/growth_rates.json
-!results/exchange_space_*
-# test run with all different ECMs (4b, REDUCTION = "different"): too large for git
-/results/*_free_growth_different_*
+!results/community_modes_*
