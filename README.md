@@ -1,11 +1,11 @@
 # Community elementary conversion modes — uranium-reducing community
 
-Computes elementary conversion modes (ECMs) for each species without fixing the growth rate, then combines them into community modes at fixed growth rates (both species grow at the same rate), which describe the feasible community compositions.
+Computes elementary conversion modes (ECMs) for each species, then combines them into community modes at fixed growth rates (both species grow at the same rate), which describe the feasible community compositions.
 
-Shared settings (organisms, exchange pattern with uptake and secretion bounds, cross-fed metabolites, medium, growth-rate fractions) are defined once in `code/config.py`; helper functions are in `code/helper.py` and `code/polytope.py` (convex hulls).
+Shared settings (organisms, exchange pattern with uptake bounds, cross-fed metabolites, medium, growth-rate fractions) are defined once in `code/config.py`; helper functions are in `code/helper.py` and `code/polytope.py` (convex hulls).
 
 **Requirements**
-* The conda environment in `environment.yml`, plus lrslib (`conda install -c conda-forge lrslib`, needed by ecmtool to hide metabolites) and Java (for ecmtool and efmtool).
+* The conda environment in `environment.yml`, plus lrslib (`conda install -c conda-forge lrslib`) and Java (for ecmtool and efmtool).
 * [ecmtool](https://github.com/SystemsBioinformatics/ecmtool), cloned next to this repository (i.e. `../ecmtool`). If it is somewhere else, set `ECMTOOL_PATH` in `code/config.py` and adapt the paths in `2_make_ecmtool_inputs.ipynb`.
 
 **Step 1: Calculate composition ranges with PyCoMo** (`1_pycomo_composition.ipynb`)
@@ -13,7 +13,7 @@ Shared settings (organisms, exchange pattern with uptake and secretion bounds, c
 * The max. community growth rate is used in step 4.
 
 **Step 2: Build ecmtool inputs** (`2_make_ecmtool_inputs.ipynb`)
-* For each species, restrict exchanges to the pattern: the uptake of the carbon sources (`UPTAKE_BOUNDS`) and the secretion of the cross-fed metabolites (`SECRETION_BOUNDS`) have upper bounds, the growth rate is not fixed.
+* For each species, restrict exchanges to the pattern: only the uptake of the carbon sources has upper bounds (`UPTAKE_BOUNDS`), the growth rate is not fixed.
 * Lump all released carbon (CO2 and all other secreted carbon compounds except the cross-fed ones) into one pseudo-metabolite `carbon_released`, counted in carbon atoms.
 * Convert each model to a bound-free form and export it as `models/<organism>_ecmtool.xml`.
 * Writes `3_run_ecmtool.sh`.

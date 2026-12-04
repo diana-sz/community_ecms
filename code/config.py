@@ -19,10 +19,6 @@ UPTAKE_BOUNDS = {"Rhodoferax": {"fum": 5, "succ": 25},
 SECRETIONS = {"Geobacter": ["succ"], "Rhodoferax": ["ac"]}
 CROSSFED = [met for mets in SECRETIONS.values() for met in mets]
 
-# max. secretion rate of the cross-fed metabolites (mmol/gDW/h): the max. uptake rate of the species
-# that takes it up
-SECRETION_BOUNDS = {"Geobacter": {"succ": 25}, "Rhodoferax": {"ac": 30}}
-
 # carbon source supplied in the community medium and its max. uptake rate
 MEDIUM_C_SOURCE = "fum"
 MEDIUM_C_UPTAKE = 25

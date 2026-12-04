@@ -7,7 +7,7 @@ python main.py \
   --model_path "../uranium/models/Rhodoferax_ecmtool.xml" \
   --compress true \
   --remove_infeasible false \
-  --tag 805 \
+  --tag 804 \
   --hide 238,244,269,276,281,369,371,446,450,453,501,546,554,556,568,576,579,583,585,588,627,689,743,785 \
   --out_path "../uranium/results/Rhodoferax_ecms.csv"
 
@@ -15,6 +15,6 @@ python main.py \
   --model_path "../uranium/models/Geobacter_ecmtool.xml" \
   --compress true \
   --remove_infeasible false \
-  --tag 539 \
+  --tag 538 \
   --hide 158,164,174,183,190,247,248,301,305,307,309,340,367,372,374,381,383,392,395,426,469,481,485,540 \
   --out_path "../uranium/results/Geobacter_ecms.csv"
